@@ -36,7 +36,7 @@ try:
 
     cur.execute("SELECT 1 FROM pg_roles WHERE rolname = %s;", (DB_USER,))
     if not cur.fetchone():
-        cur.execute(f"CREATE USER {DB_USER} WITH PASSWORD %s;", (DB_PASSWORD,))
+        cur.execute(f"CREATE USER {DB_USER} WITH PASSWORD '{DB_PASSWORD}';")  # DDL doesn't accept params
         print(f"  Created user: {DB_USER}")
     else:
         print(f"  User '{DB_USER}' already exists — skipped.")
